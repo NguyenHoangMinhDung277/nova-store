@@ -334,6 +334,7 @@
     let isListening = false;
     let recognition = null;
     let spotlightTargetEl = null;
+    let cachedVoices = [];
 
     const formatVND = (n) => n.toLocaleString('vi-VN') + 'đ';
 
@@ -378,7 +379,7 @@
       const list = currentCategory === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.category === currentCategory);
       document.getElementById('product-count').textContent = `${list.length} sản phẩm`;
 
-      grid.innerHTML = list.map((p, idx) => {
+      grid.innerHTML = list.map((p) => {
         const isLarge = p.featured && currentCategory === 'all';
         const minPrice = Math.min(...p.tiers.map(t => t.price));
         return `
@@ -508,7 +509,7 @@
           content.innerHTML = `<p class="text-slate-400 text-center py-6">Giỏ hàng đang trống. Bạn có thể hỏi NOVA AI để chọn sản phẩm nhanh!</p>`;
         } else {
           const total = cart.reduce((s, x) => s + x.price, 0);
-          content.innerHTML = cart.map((item, idx) => `
+          content.innerHTML = cart.map((item) => `
             <div class="p-3 rounded-xl border border-slate-100 bg-slate-50 flex items-center justify-between gap-3">
               <div>
                 <p class="font-medium text-slate-900 text-xs">${item.name}</p>
@@ -639,7 +640,7 @@
         chatHistory.push({ role: 'user', text: message });
         chatHistory.push({ role: 'model', text: data.reply });
 
-        // Đọc phản hồi bằng giọng tiếng Việt
+        // Đọc phản hồi bằng giọng tiếng Việt chuẩn
         if (speakerEnabled) speakVietnamese(data.reply);
 
         // Thực thi lệnh AI trả về (Tự mở sản phẩm hoặc Chiếu đèn chỉ đường)
@@ -655,7 +656,17 @@
       }
     }
 
-    // GIỌNG NÓI TIẾNG VIỆT (WEB SPEECH API)
+    // GIỌNG NÓI TIẾNG VIỆT CHUẨN (WEB SPEECH API - ƯU TIÊN GIỌNG NATURAL)
+    function loadVoices() {
+      if ('speechSynthesis' in window) {
+        cachedVoices = window.speechSynthesis.getVoices();
+      }
+    }
+    loadVoices();
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
     function updateSpeakerUI() {
       document.getElementById('speaker-icon-on').classList.toggle('hidden', !speakerEnabled);
       document.getElementById('speaker-icon-off').classList.toggle('hidden', speakerEnabled);
@@ -668,45 +679,33 @@
       showToast(speakerEnabled ? 'Đã bật giọng đọc AI' : 'Đã tắt giọng đọc AI');
     }
 
-    let cachedVoices = [];
- function loadVoices() {
-   if ('speechSynthesis' in window) {
-     cachedVoices = window.speechSynthesis.getVoices();
-   }
- }
- loadVoices();
- if ('speechSynthesis' in window) {
-   window.speechSynthesis.onvoiceschanged = loadVoices;
- }
+    function speakVietnamese(rawText) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      if (!cachedVoices.length) loadVoices();
 
- function speakVietnamese(rawText) {
-   if (!('speechSynthesis' in window)) return;
-   window.speechSynthesis.cancel();
-   if (!cachedVoices.length) loadVoices();
+      const viVoices = cachedVoices.filter(v =>
+        v.lang.toLowerCase().startsWith('vi') || v.name.toLowerCase().includes('vietnam')
+      );
 
-   const viVoices = cachedVoices.filter(v =>
-     v.lang.toLowerCase().startsWith('vi') || v.name.toLowerCase().includes('vietnam')
-   );
+      const bestVoice =
+        viVoices.find(v => /hoaimy|namminh|natural/i.test(v.name)) ||
+        viVoices.find(v => /google/i.test(v.name)) ||
+        viVoices[0];
 
-   const bestVoice =
-     viVoices.find(v => /hoaimy|namminh|natural/i.test(v.name)) ||
-     viVoices.find(v => /google/i.test(v.name)) ||
-     viVoices[0];
+      if (!bestVoice) {
+        showToast('Trình duyệt chưa có giọng Tiếng Việt. Hãy mở bằng Microsoft Edge hoặc cài thêm giọng Vietnamese trên Windows.');
+        return;
+      }
 
-   if (!bestVoice) {
-     showToast('Trình duyệt chưa có giọng Tiếng Việt. Hãy mở bằng Microsoft Edge hoặc cài thêm giọng Vietnamese trên Windows.');
-     return;
-   }
-
-   const clean = rawText.replace(/[*#`_~•→]/g, ' ').slice(0, 450);
-   const utter = new SpeechSynthesisUtterance(clean);
-   utter.voice = bestVoice;
-   utter.lang = bestVoice.lang || 'vi-VN';
-   utter.rate = 1.0;
-   utter.pitch = 1.0;
-   window.speechSynthesis.speak(utter);
- }
- }
+      const clean = rawText.replace(/[*#`_~•→]/g, ' ').slice(0, 450);
+      const utter = new SpeechSynthesisUtterance(clean);
+      utter.voice = bestVoice;
+      utter.lang = bestVoice.lang || 'vi-VN';
+      utter.rate = 1.0;
+      utter.pitch = 1.0;
+      window.speechSynthesis.speak(utter);
+    }
 
     function toggleVoice() {
       const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;

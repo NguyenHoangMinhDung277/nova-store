@@ -96,7 +96,7 @@
   <header class="sticky top-0 z-40 glass-surface border-b border-slate-200/70 dark:border-slate-800/80">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
       <a href="#" onclick="filterCategory('all'); return false;" class="flex items-center gap-2 shrink-0">
-        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center font-bold text-xs tracking-tight shadow-sm">THV</span>
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center font-bold text-xs tracking-tight shadow-sm">HV</span>
         <div class="leading-tight whitespace-nowrap">
           <span class="font-bold tracking-tight text-slate-900 dark:text-white text-sm block">HOÀNG VĨ</span>
           <span class="text-[9px] tracking-[0.18em] uppercase text-indigo-600 dark:text-indigo-400 font-semibold block">Store • AI Commerce</span>
@@ -459,8 +459,8 @@
         ]
       },
       {
-        id: 'nuoc-hoa-thv',
-        name: 'Nước Hoa Nam THV Signature EDP',
+        id: 'nuoc-hoa-hv',
+        name: 'Nước Hoa Nam HV Signature EDP',
         category: 'lifestyle',
         featured: false,
         tag: 'Hương gỗ thanh lịch',
@@ -504,11 +504,11 @@
     let totalRequests = 0;
 
     let settings = {
-      theme: localStorage.getItem('thv_theme') || 'light',
-      speakerEnabled: localStorage.getItem('thv_speaker') !== 'false',
-      handsFreeMode: localStorage.getItem('thv_handsfree') !== 'false',
-      speechRate: parseFloat(localStorage.getItem('thv_rate') || '1.05'),
-      voiceEngine: localStorage.getItem('thv_voice_engine') || 'auto'
+      theme: localStorage.getItem('hv_theme') || 'light',
+      speakerEnabled: localStorage.getItem('hv_speaker') !== 'false',
+      handsFreeMode: localStorage.getItem('hv_handsfree') !== 'false',
+      speechRate: parseFloat(localStorage.getItem('hv_rate') || '1.05'),
+      voiceEngine: localStorage.getItem('hv_voice_engine') || 'auto'
     };
 
     let isListening = false;
@@ -529,7 +529,7 @@
 
     function applyTheme(mode) {
       settings.theme = mode;
-      localStorage.setItem('thv_theme', mode);
+      localStorage.setItem('hv_theme', mode);
       document.documentElement.classList.toggle('dark', mode === 'dark');
     }
     applyTheme(settings.theme);
@@ -579,7 +579,7 @@
               <rect x="56" y="18" width="28" height="22" rx="4" fill="#1E293B"/>
               <rect x="38" y="42" width="64" height="86" rx="12" fill="${colorHex}" stroke="#0F172A" stroke-opacity="0.2" stroke-width="2"/>
               <rect x="48" y="65" width="44" height="36" rx="4" fill="#FFFFFF" fill-opacity="0.88"/>
-              <text x="70" y="87" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">THV</text>
+              <text x="70" y="87" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">HV</text>
             </svg>
           </div>`;
       }
@@ -741,7 +741,7 @@
     function checkoutDemo() {
       const total = cart.reduce((s, x) => s + x.price, 0);
       orders.unshift({
-        code: 'THV-' + Math.floor(100000 + Math.random() * 900000),
+        code: 'HV-' + Math.floor(100000 + Math.random() * 900000),
         time: new Date().toLocaleTimeString('vi-VN'),
         count: cart.length,
         total
@@ -884,10 +884,10 @@
 
     function setSetting(key, val) {
       settings[key] = val;
-      if (key === 'speakerEnabled') localStorage.setItem('thv_speaker', String(val));
-      if (key === 'handsFreeMode') localStorage.setItem('thv_handsfree', String(val));
-      if (key === 'speechRate') localStorage.setItem('thv_rate', String(val));
-      if (key === 'voiceEngine') localStorage.setItem('thv_voice_engine', String(val));
+      if (key === 'speakerEnabled') localStorage.setItem('hv_speaker', String(val));
+      if (key === 'handsFreeMode') localStorage.setItem('hv_handsfree', String(val));
+      if (key === 'speechRate') localStorage.setItem('hv_rate', String(val));
+      if (key === 'voiceEngine') localStorage.setItem('hv_voice_engine', String(val));
     }
 
     function clearChatHistory() {

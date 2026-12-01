@@ -9,7 +9,7 @@ module.exports = async function handler(req, res) {
       if (!isTts) {
         return res.status(200).json({
           status: 'ok',
-          store: 'THÀNH HOÀNG VĨ STORE',
+          store: 'HOÀNG VĨ STORE',
           engine: 'Gemini Function Calling + Vietnamese Voice Engine'
         });
       }
@@ -73,7 +73,7 @@ module.exports = async function handler(req, res) {
     }
 
     const systemInstruction = `
-Bạn là trợ lý AI chính thức của sàn thương mại điện tử "THÀNH HOÀNG VĨ STORE".
+Bạn là trợ lý AI chính thức của sàn thương mại điện tử "HOÀNG VĨ STORE".
 Phong cách giao tiếp: Tự nhiên, thân thiện, xưng "mình" và gọi khách là "bạn", trả lời gọn gàng bằng tiếng Việt (khoảng 1–3 câu) vì câu trả lời sẽ được đọc thành tiếng trực tiếp cho khách nghe.
 
 DANH MỤC 12 SẢN PHẨM ĐANG BÁN (productId chính xác):

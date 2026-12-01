@@ -63,7 +63,7 @@
 </head>
 <body class="antialiased selection:bg-indigo-100 selection:text-indigo-900">
 
-  <!-- THANH ĐIỀU HƯỚNG LIỀN MẠCH (KHÔNG TÁCH KHỐI MÀU) -->
+  <!-- THANH ĐIỀU HƯỚNG LIỀN MẠCH -->
   <header class="sticky top-0 z-40 glass-surface border-b border-slate-200/70">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
       <a href="#" onclick="filterCategory('all'); return false;" class="flex items-center gap-2.5">
@@ -120,14 +120,14 @@
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg>
         </button>
 
-        <input id="ai-input" type="text" placeholder="Ví dụ: iPhone 15 Pro Max 256GB, hoặc Vào phần cài đặt ở đâu..." class="w-full bg-transparent px-2 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none" onkeydown="if(event.key==='Enter') sendAIMessage()" />
+        <input id="ai-input" type="text" placeholder="Ví dụ: iPhone 15 Pro Max 256GB, hoặc Vào phần cài đặt ở đâu..." class="w-full bg-transparent px-2 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none" onkeydown="if(event.key==='Enter'){ event.preventDefault(); sendAIMessage(); }" />
 
         <button id="voice-speaker-btn" onclick="toggleSpeaker()" class="w-10 h-10 rounded-xl text-indigo-600 bg-indigo-50/70 hover:bg-indigo-100 flex items-center justify-center shrink-0 transition" title="Bật/Tắt giọng đọc AI">
           <svg id="speaker-icon-on" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
           <svg id="speaker-icon-off" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/></svg>
         </button>
 
-        <button onclick="sendAIMessage()" class="px-4 h-11 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium flex items-center gap-1.5 shrink-0 transition">
+        <button id="ai-send-btn" onclick="sendAIMessage()" class="px-4 h-11 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium flex items-center gap-1.5 shrink-0 transition">
           <span>Gửi</span>
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
         </button>
@@ -332,13 +332,15 @@
     let chatHistory = [];
     let speakerEnabled = true;
     let isListening = false;
+    let isSending = false;
+    let lastSentText = '';
+    let lastSentTime = 0;
     let recognition = null;
     let spotlightTargetEl = null;
     let cachedVoices = [];
 
     const formatVND = (n) => n.toLocaleString('vi-VN') + 'đ';
 
-    // Hình minh họa SVG tinh gọn đổi màu trực tiếp theo màu chọn (không bao giờ lỗi ảnh vỡ)
     function renderProductVisual(product, colorHex, big = false) {
       const hClass = big ? 'h-48' : 'h-32';
       if (product.category === 'phone') {
@@ -418,7 +420,6 @@
       renderGrid();
     }
 
-    // MỞ NGĂN CHI TIẾT SẢN PHẨM (BẰNG TAY HOẶC DO AI TỰ MỞ)
     function openProductDrawer(productId, preferredColorName = null) {
       const p = PRODUCTS.find(item => item.id === productId) || PRODUCTS[0];
       selectedProduct = p;
@@ -497,7 +498,6 @@
       showToast(`Đã thêm ${p.name} (${color}) vào giỏ hàng`);
     }
 
-    // MỞ HỘP THOẠI GIỎ HÀNG / CÀI ĐẶT / ĐƠN HÀNG
     function openModal(type) {
       const modal = document.getElementById('utility-modal');
       const title = document.getElementById('modal-title');
@@ -593,7 +593,7 @@
       spotlightTargetEl = null;
     }
 
-    // CHAT & GỌI BACKEND /api/chat
+    // CHAT & GỌI BACKEND /api/chat (CÓ KHÓA CHỐNG GỬI LẶP)
     function appendChat(role, text) {
       const panel = document.getElementById('chat-panel');
       const box = document.getElementById('chat-messages');
@@ -610,14 +610,28 @@
     }
 
     function quickAsk(text) {
+      if (isSending) return;
       document.getElementById('ai-input').value = text;
       sendAIMessage();
     }
 
     async function sendAIMessage() {
       const input = document.getElementById('ai-input');
+      const sendBtn = document.getElementById('ai-send-btn');
       const message = input.value.trim();
-      if (!message) return;
+      if (!message || isSending) return;
+
+      // Chặn gửi trùng câu giống hệt trong vòng 3 giây
+      const now = Date.now();
+      if (message === lastSentText && now - lastSentTime < 3000) return;
+
+      isSending = true;
+      lastSentText = message;
+      lastSentTime = now;
+      if (sendBtn) {
+        sendBtn.disabled = true;
+        sendBtn.classList.add('opacity-60', 'cursor-not-allowed');
+      }
 
       input.value = '';
       appendChat('user', message);
@@ -632,7 +646,11 @@
         const data = await res.json();
 
         if (!res.ok) {
-          loadingBubble.textContent = data.error || 'Không thể kết nối AI. Vui lòng kiểm tra biến GEMINI_API_KEY trên Vercel.';
+          if (res.status === 429 || (data.error && /quota|rate/i.test(data.error))) {
+            loadingBubble.textContent = 'Bạn đang hỏi hơi nhanh (gói miễn phí giới hạn 15 câu/phút). Hãy đợi khoảng 30 giây rồi thử lại nhé!';
+          } else {
+            loadingBubble.textContent = data.error || 'Không thể kết nối AI. Vui lòng kiểm tra biến GEMINI_API_KEY trên Vercel.';
+          }
           return;
         }
 
@@ -640,10 +658,8 @@
         chatHistory.push({ role: 'user', text: message });
         chatHistory.push({ role: 'model', text: data.reply });
 
-        // Đọc phản hồi bằng giọng tiếng Việt chuẩn
         if (speakerEnabled) speakVietnamese(data.reply);
 
-        // Thực thi lệnh AI trả về (Tự mở sản phẩm hoặc Chiếu đèn chỉ đường)
         if (data.action) {
           if (data.action.name === 'open_product') {
             openProductDrawer(data.action.args.productId, data.action.args.preferredColor || null);
@@ -653,10 +669,16 @@
         }
       } catch (err) {
         loadingBubble.textContent = 'Lỗi kết nối mạng tới máy chủ AI. Hãy thử lại sau vài giây.';
+      } finally {
+        isSending = false;
+        if (sendBtn) {
+          sendBtn.disabled = false;
+          sendBtn.classList.remove('opacity-60', 'cursor-not-allowed');
+        }
       }
     }
 
-    // GIỌNG NÓI TIẾNG VIỆT CHUẨN (WEB SPEECH API - ƯU TIÊN GIỌNG NATURAL)
+    // GIỌNG NÓI TIẾNG VIỆT CHUẨN (CHỐNG THU LẶP NHIỀU LẦN)
     function loadVoices() {
       if ('speechSynthesis' in window) {
         cachedVoices = window.speechSynthesis.getVoices();
@@ -714,6 +736,11 @@
         return;
       }
 
+      if (isSending) {
+        showToast('NOVA AI đang trả lời, bạn đợi một chút nhé.');
+        return;
+      }
+
       if (isListening && recognition) {
         recognition.stop();
         return;
@@ -722,8 +749,11 @@
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       recognition = new SpeechRec();
       recognition.lang = 'vi-VN';
+      recognition.continuous = false;
       recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
 
+      let hasSentVoice = false;
       const micBtn = document.getElementById('ai-mic-btn');
       const status = document.getElementById('voice-status');
 
@@ -736,13 +766,22 @@
       };
 
       recognition.onresult = (event) => {
-        const transcript = event.results[0][0].transcript;
+        if (hasSentVoice) return;
+        const result = event.results[event.results.length - 1];
+        if (!result || !result.isFinal) return;
+        const transcript = (result[0]?.transcript || '').trim();
+        if (!transcript) return;
+
+        hasSentVoice = true;
+        try { recognition.stop(); } catch (e) {}
         document.getElementById('ai-input').value = transcript;
         sendAIMessage();
       };
 
-      recognition.onerror = () => {
-        showToast('Không nghe rõ hoặc chưa cấp quyền Micro cho trình duyệt.');
+      recognition.onerror = (e) => {
+        if (e.error !== 'aborted') {
+          showToast('Không nghe rõ hoặc chưa cấp quyền Micro cho trình duyệt.');
+        }
       };
 
       recognition.onend = () => {
@@ -763,7 +802,6 @@
       window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2800);
     }
 
-    // Khởi tạo giao diện ban đầu
     renderGrid();
   </script>
 </body>

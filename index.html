@@ -669,14 +669,14 @@
     }
 
     function speakVietnamese(rawText) {
-      if (!('speechSynthesis' in window)) return;
-      window.speechSynthesis.cancel();
-      const clean = rawText.replace(/[*#`_]/g, '').slice(0, 450);
-      const utter = new SpeechSynthesisUtterance(clean);
-      utter.lang = 'vi-VN';
-      utter.rate = 1.05;
-      window.speechSynthesis.speak(utter);
-    }
+     if (!('speechSynthesis' in window)) return;
+     window.speechSynthesis.cancel();
+     const clean = rawText.replace(/[*#`_]/g, '').slice(0, 450);
+     const utter = new SpeechSynthesisUtterance(clean);
+     utter.lang = 'vi-VN';
+     utter.rate = 1.05;
+     window.speechSynthesis.speak(utter);
+ }
 
     function toggleVoice() {
       const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;

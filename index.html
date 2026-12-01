@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>THÀNH HOÀNG VĨ STORE — Thương Mại Điện Tử Thông Minh AI</title>
+  <title>HOÀNG VĨ STORE — Thương Mại Điện Tử Thông Minh AI</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -18,7 +18,7 @@
       --bg-start: #F8FAFC;
       --bg-mid: #FFFFFF;
       --bg-end: #F1F5F9;
-      --glass-bg: rgba(248, 250, 252, 0.82);
+      --glass-bg: rgba(248, 250, 252, 0.86);
       --card-bg: #FFFFFF;
       --card-border: #E2E8F0;
       --card-shadow: 0 6px 28px -10px rgba(15, 23, 42, 0.06);
@@ -28,7 +28,7 @@
       --bg-start: #090D16;
       --bg-mid: #0F172A;
       --bg-end: #090D16;
-      --glass-bg: rgba(9, 13, 22, 0.82);
+      --glass-bg: rgba(9, 13, 22, 0.86);
       --card-bg: rgba(17, 24, 39, 0.78);
       --card-border: rgba(148, 163, 184, 0.16);
       --card-shadow: 0 8px 32px -10px rgba(0, 0, 0, 0.45);
@@ -92,42 +92,42 @@
 </head>
 <body class="antialiased text-slate-900 dark:text-slate-100 selection:bg-indigo-100 selection:text-indigo-900 dark:selection:bg-indigo-500/30 dark:selection:text-indigo-100">
 
-  <!-- THANH ĐIỀU HƯỚNG LIỀN MẠCH -->
+  <!-- THANH ĐIỀU HƯỚNG LIỀN MẠCH 1 DÒNG -->
   <header class="sticky top-0 z-40 glass-surface border-b border-slate-200/70 dark:border-slate-800/80">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <a href="#" onclick="filterCategory('all'); return false;" class="flex items-center gap-2.5 shrink-0">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <a href="#" onclick="filterCategory('all'); return false;" class="flex items-center gap-2 shrink-0">
         <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center font-bold text-xs tracking-tight shadow-sm">THV</span>
-        <div class="leading-tight">
-          <span class="font-bold tracking-tight text-slate-900 dark:text-white text-sm sm:text-base block">THÀNH HOÀNG VĨ</span>
-          <span class="text-[10px] tracking-[0.2em] uppercase text-indigo-600 dark:text-indigo-400 font-semibold block">Store • AI Commerce</span>
+        <div class="leading-tight whitespace-nowrap">
+          <span class="font-bold tracking-tight text-slate-900 dark:text-white text-sm block">HOÀNG VĨ</span>
+          <span class="text-[9px] tracking-[0.18em] uppercase text-indigo-600 dark:text-indigo-400 font-semibold block">Store • AI Commerce</span>
         </div>
       </a>
 
-      <!-- Bộ lọc danh mục trên màn hình lớn -->
-      <nav id="category-filter" class="hidden lg:flex items-center gap-1 p-1 rounded-full border border-slate-200/80 dark:border-slate-800 bg-white/70 dark:bg-slate-900/70">
-        <button onclick="filterCategory('all')" data-cat="all" class="cat-btn px-3 py-1.5 rounded-full text-xs font-medium bg-indigo-600 text-white shadow-sm">Tất cả</button>
-        <button onclick="filterCategory('phone')" data-cat="phone" class="cat-btn px-3 py-1.5 rounded-full text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600">Điện thoại</button>
-        <button onclick="filterCategory('laptop')" data-cat="laptop" class="cat-btn px-3 py-1.5 rounded-full text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600">Laptop & Tablet</button>
-        <button onclick="filterCategory('audio')" data-cat="audio" class="cat-btn px-3 py-1.5 rounded-full text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600">Âm thanh</button>
-        <button onclick="filterCategory('lifestyle')" data-cat="lifestyle" class="cat-btn px-3 py-1.5 rounded-full text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600">Thời trang</button>
-        <button onclick="filterCategory('home')" data-cat="home" class="cat-btn px-3 py-1.5 rounded-full text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600">Gia dụng AI</button>
+      <!-- Bộ lọc danh mục gọn 1 dòng -->
+      <nav id="category-filter" class="hidden xl:flex items-center gap-1 p-1 rounded-full border border-slate-200/80 dark:border-slate-800 bg-white/70 dark:bg-slate-900/70 shrink-0">
+        <button onclick="filterCategory('all')" data-cat="all" class="cat-btn whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-medium bg-indigo-600 text-white shadow-sm">Tất cả</button>
+        <button onclick="filterCategory('phone')" data-cat="phone" class="cat-btn whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600">Điện thoại</button>
+        <button onclick="filterCategory('laptop')" data-cat="laptop" class="cat-btn whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600">Laptop</button>
+        <button onclick="filterCategory('audio')" data-cat="audio" class="cat-btn whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600">Âm thanh</button>
+        <button onclick="filterCategory('lifestyle')" data-cat="lifestyle" class="cat-btn whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600">Thời trang</button>
+        <button onclick="filterCategory('home')" data-cat="home" class="cat-btn whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600">Gia dụng AI</button>
       </nav>
 
       <!-- Cụm nút chức năng định danh sẵn để AI chiếu đèn -->
-      <div class="flex items-center gap-1.5 sm:gap-2">
-        <button id="nav-orders" onclick="openModal('orders')" class="px-2.5 sm:px-3 py-2 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80 transition flex items-center gap-1.5" title="Đơn hàng">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+      <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+        <button id="nav-orders" onclick="openModal('orders')" class="whitespace-nowrap px-2.5 py-2 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80 transition flex items-center gap-1.5" title="Đơn hàng">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
           <span class="hidden sm:inline">Đơn hàng</span>
         </button>
 
-        <button id="nav-cart" onclick="openModal('cart')" class="relative px-2.5 sm:px-3 py-2 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80 transition flex items-center gap-1.5" title="Giỏ hàng">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+        <button id="nav-cart" onclick="openModal('cart')" class="whitespace-nowrap relative px-2.5 py-2 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80 transition flex items-center gap-1.5" title="Giỏ hàng">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
           <span class="hidden sm:inline">Giỏ hàng</span>
           <span id="cart-badge" class="ml-0.5 px-1.5 py-0.5 text-[10px] font-semibold rounded-full bg-indigo-600 text-white">0</span>
         </button>
 
-        <button id="nav-settings" onclick="openModal('settings')" class="px-2.5 sm:px-3 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80 transition flex items-center gap-1.5" title="Cài đặt hệ thống">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        <button id="nav-settings" onclick="openModal('settings')" class="whitespace-nowrap px-2.5 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80 transition flex items-center gap-1.5" title="Cài đặt hệ thống">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
           <span class="hidden sm:inline text-xs font-medium">Cài đặt</span>
         </button>
       </div>
@@ -136,8 +136,7 @@
 
   <!-- KHU VỰC TRUNG TÂM -->
   <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-9 pb-24">
-    <!-- KHU VỰC AI COMMAND CENTER -->
-    <section class="max-w-3xl mx-auto text-center mb-12">
+    <section class="max-w-3xl mx-auto text-center mb-10">
       <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-indigo-200/80 dark:border-indigo-500/30 bg-indigo-50/70 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 text-xs font-medium mb-4">
         <span class="w-2 h-2 rounded-full bg-indigo-600 dark:bg-indigo-400 animate-pulse"></span>
         Trợ lý Đối thoại Giọng nói & Điều hướng — THÀNH HOÀNG VĨ AI
@@ -158,7 +157,7 @@
 
         <input id="ai-input" type="text" placeholder="Thử nói: Tôi muốn mua iPhone 15, hoặc Vào phần cài đặt ở đâu..." class="w-full bg-transparent px-2 py-2.5 text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none" onkeydown="if(event.key==='Enter'){ event.preventDefault(); sendAIMessage(false); }" />
 
-        <button id="voice-speaker-btn" onclick="toggleSpeaker()" class="w-10 h-10 rounded-xl text-indigo-600 dark:text-indigo-400 bg-indigo-50/80 dark:bg-indigo-500/15 hover:bg-indigo-100 dark:hover:bg-indigo-500/25 flex items-center justify-center shrink-0 transition" title="Bật/Tắt giọng đọc AI">
+        <button id="voice-speaker-btn" onclick="toggleSpeaker()" class="w-10 h-10 rounded-xl text-indigo-600 dark:text-indigo-400 bg-indigo-50/80 dark:bg-indigo-500/15 hover:bg-indigo-100 dark:hover:bg-indigo-500/25 flex items-center justify-center shrink-0 transition" title="Bật/Tắt tiếng loa (AI vẫn tiếp tục đọc ngầm)">
           <svg id="speaker-icon-on" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
           <svg id="speaker-icon-off" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/></svg>
         </button>
@@ -169,7 +168,7 @@
         </button>
       </div>
 
-      <!-- Gợi ý nhanh kiểm thử đủ 5 kịch bản -->
+      <!-- Gợi ý nhanh -->
       <div class="flex flex-wrap items-center justify-center gap-2 mt-4">
         <button onclick="quickAsk('Tôi muốn mua iPhone 15')" class="px-3 py-1.5 rounded-full text-xs text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition">Thử nói chung chung: "Mua iPhone 15"</button>
         <button onclick="quickAsk('Mở iPhone 15 Pro Max 256GB màu Titan Tự Nhiên')" class="px-3 py-1.5 rounded-full text-xs text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition">Mở nhanh 15 Pro Max 256GB</button>
@@ -184,13 +183,13 @@
             <span class="w-2 h-2 rounded-full bg-indigo-600 dark:bg-indigo-400"></span>
             <span class="text-xs font-semibold text-slate-700 dark:text-slate-200">Hội thoại THÀNH HOÀNG VĨ AI</span>
             <span id="voice-status" class="text-[11px] font-medium text-indigo-600 dark:text-indigo-400 hidden">Đang lắng nghe bạn nói...</span>
-            <span id="speaking-status" class="hidden inline-flex items-center gap-1 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
-              <span class="flex items-end gap-0.5 h-3">
+            <span id="speaking-status" class="hidden inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
+              <span id="speaking-bars" class="flex items-end gap-0.5 h-3">
                 <i class="w-0.5 h-3 bg-emerald-500 rounded-full speaking-bar"></i>
                 <i class="w-0.5 h-2 bg-emerald-500 rounded-full speaking-bar" style="animation-delay:0.2s"></i>
                 <i class="w-0.5 h-3 bg-emerald-500 rounded-full speaking-bar" style="animation-delay:0.4s"></i>
               </span>
-              Đang nói...
+              <span id="speaking-status-text">Đang nói...</span>
             </span>
           </div>
           <div class="flex items-center gap-2">
@@ -202,14 +201,14 @@
       </div>
     </section>
 
-    <!-- Bộ lọc danh mục di động -->
-    <div class="flex lg:hidden items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-4">
-      <button onclick="filterCategory('all')" data-cat="all" class="cat-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-indigo-600 text-white">Tất cả</button>
-      <button onclick="filterCategory('phone')" data-cat="phone" class="cat-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">Điện thoại</button>
-      <button onclick="filterCategory('laptop')" data-cat="laptop" class="cat-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">Laptop & Tablet</button>
-      <button onclick="filterCategory('audio')" data-cat="audio" class="cat-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">Âm thanh</button>
-      <button onclick="filterCategory('lifestyle')" data-cat="lifestyle" class="cat-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">Thời trang</button>
-      <button onclick="filterCategory('home')" data-cat="home" class="cat-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">Gia dụng AI</button>
+    <!-- Bộ lọc danh mục cho màn hình nhỏ hơn 1280px -->
+    <div class="flex xl:hidden items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-4">
+      <button onclick="filterCategory('all')" data-cat="all" class="cat-btn whitespace-nowrap shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-indigo-600 text-white">Tất cả</button>
+      <button onclick="filterCategory('phone')" data-cat="phone" class="cat-btn whitespace-nowrap shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">Điện thoại</button>
+      <button onclick="filterCategory('laptop')" data-cat="laptop" class="cat-btn whitespace-nowrap shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">Laptop & Tablet</button>
+      <button onclick="filterCategory('audio')" data-cat="audio" class="cat-btn whitespace-nowrap shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">Âm thanh</button>
+      <button onclick="filterCategory('lifestyle')" data-cat="lifestyle" class="cat-btn whitespace-nowrap shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">Thời trang</button>
+      <button onclick="filterCategory('home')" data-cat="home" class="cat-btn whitespace-nowrap shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">Gia dụng AI</button>
     </div>
 
     <!-- KHU VỰC TRƯNG BÀY SẢN PHẨM BENTO GRID -->
@@ -226,13 +225,12 @@
     </section>
   </main>
 
-  <!-- CHÂN TRANG TỐI GIẢN -->
   <footer class="border-t border-slate-200/70 dark:border-slate-800/80 py-7 text-center text-xs text-slate-500 dark:text-slate-400">
     <p class="font-semibold text-slate-700 dark:text-slate-300">THÀNH HOÀNG VĨ STORE</p>
     <p class="mt-1">Nền tảng Thương mại điện tử tích hợp Trợ lý AI Giọng nói & Điều hướng (Tool Calling / MCP)</p>
   </footer>
 
-  <!-- NGĂN TRƯỢT CHI TIẾT SẢN PHẨM (SLIDE-OVER DRAWER) -->
+  <!-- NGĂN TRƯỢT CHI TIẾT SẢN PHẨM -->
   <div id="drawer-backdrop" onclick="closeProductDrawer()" class="fixed inset-0 bg-slate-950/40 backdrop-blur-[2px] z-40 hidden"></div>
   <aside id="product-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 shadow-2xl z-50 drawer-hidden transition-transform duration-300 flex flex-col">
     <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
@@ -255,7 +253,7 @@
     </div>
   </aside>
 
-  <!-- HỘP THOẠI TIỆN ÍCH (GIỎ HÀNG / CÀI ĐẶT TOÀN DIỆN / ĐƠN HÀNG) -->
+  <!-- HỘP THOẠI TIỆN ÍCH -->
   <div id="utility-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/45 backdrop-blur-[3px]" onclick="if(event.target===this) closeModal()">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
@@ -266,7 +264,7 @@
     </div>
   </div>
 
-  <!-- LỚP ĐÈN SÁNG CHỈ ĐƯỜNG (SPOTLIGHT + GUIDED TOUR) -->
+  <!-- LỚP ĐÈN SÁNG CHỈ ĐƯỜNG -->
   <div id="spotlight-layer" class="hidden">
     <div id="spotlight-ring" onclick="triggerSpotlightTarget()"></div>
     <div id="spotlight-tooltip" class="fixed z-[9999] max-w-xs bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-500/40 shadow-2xl rounded-2xl p-4 text-xs text-slate-700 dark:text-slate-200">
@@ -283,16 +281,10 @@
     </div>
   </div>
 
-  <!-- PHẦN TỬ AUDIO DÙNG CHO GIỌNG ĐỌC MÁY CHỦ -->
   <audio id="tts-audio-player" preload="auto" class="hidden"></audio>
-
-  <!-- THÔNG BÁO NỔI (TOAST) -->
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[10000] px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-indigo-600 text-white text-xs font-medium shadow-xl hidden text-center max-w-sm"></div>
 
   <script>
-    // =========================================================================
-    // 1. DỮ LIỆU 12 SẢN PHẨM ĐA NGÀNH (FULL IPHONE 15 SERIES + ĐA DANH MỤC)
-    // =========================================================================
     const PRODUCTS = [
       {
         id: 'iphone-15-pro-max',
@@ -500,9 +492,6 @@
       }
     ];
 
-    // =========================================================================
-    // 2. TRẠNG THÁI ỨNG DỤNG & CÀI ĐẶT NGƯỜI DÙNG
-    // =========================================================================
     const SILENT_WAV = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
 
     let currentCategory = 'all';
@@ -519,7 +508,7 @@
       speakerEnabled: localStorage.getItem('thv_speaker') !== 'false',
       handsFreeMode: localStorage.getItem('thv_handsfree') !== 'false',
       speechRate: parseFloat(localStorage.getItem('thv_rate') || '1.05'),
-      voiceEngine: localStorage.getItem('thv_voice_engine') || 'auto' // auto | server | browser
+      voiceEngine: localStorage.getItem('thv_voice_engine') || 'auto'
     };
 
     let isListening = false;
@@ -532,10 +521,12 @@
     let cachedVoices = [];
     let audioUnlocked = false;
     let speechSessionId = 0;
+    let activeSpeechState = null;
+    let ignoreBrowserCancel = false;
+    window._activeUtterance = null;
 
     const formatVND = (n) => n.toLocaleString('vi-VN') + 'đ';
 
-    // Áp dụng giao diện Sáng / Tối ngay lúc tải
     function applyTheme(mode) {
       settings.theme = mode;
       localStorage.setItem('thv_theme', mode);
@@ -543,9 +534,6 @@
     }
     applyTheme(settings.theme);
 
-    // =========================================================================
-    // 3. HÌNH MINH HỌA SẢN PHẨM ĐỔI MÀU TRỰC TIẾP (KHÔNG BAO GIỜ VỠ ẢNH)
-    // =========================================================================
     function renderProductVisual(product, colorHex, big = false) {
       const hClass = big ? 'h-48' : 'h-32';
       const boxCls = `${hClass} w-full rounded-xl bg-slate-100/80 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/60 flex items-center justify-center overflow-hidden`;
@@ -614,9 +602,6 @@
         </div>`;
     }
 
-    // =========================================================================
-    // 4. HIỂN THỊ LƯỚI BENTO & NGĂN TRƯỢT CHI TIẾT SẢN PHẨM
-    // =========================================================================
     function renderGrid() {
       const grid = document.getElementById('bento-grid');
       const list = currentCategory === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.category === currentCategory);
@@ -655,9 +640,9 @@
       document.querySelectorAll('.cat-btn').forEach(btn => {
         const active = btn.dataset.cat === cat;
         if (active) {
-          btn.className = 'cat-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-indigo-600 text-white shadow-sm';
+          btn.className = 'cat-btn whitespace-nowrap shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-indigo-600 text-white shadow-sm';
         } else {
-          btn.className = 'cat-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400';
+          btn.className = 'cat-btn whitespace-nowrap shrink-0 px-3 py-1.5 rounded-full text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400';
         }
       });
       renderGrid();
@@ -767,9 +752,6 @@
       showToast('Đặt hàng demo thành công! Đã lưu vào mục Đơn hàng.');
     }
 
-    // =========================================================================
-    // 5. HỘP THOẠI TIỆN ÍCH (CÀI ĐẶT TOÀN DIỆN / GIỎ HÀNG / ĐƠN HÀNG)
-    // =========================================================================
     function openModal(type) {
       const modal = document.getElementById('utility-modal');
       const title = document.getElementById('modal-title');
@@ -801,10 +783,11 @@
           `;
         }
       } else if (type === 'settings') {
-        title.textContent = 'Cài đặt hệ thống — THÀNH HOÀNG VĨ STORE';
+        loadVoices();
+        const viCount = getAllVietnameseVoices().length;
         const activeEngineName = getActiveVoiceDescription();
+        title.textContent = 'Cài đặt hệ thống — THÀNH HOÀNG VĨ STORE';
         content.innerHTML = `
-          <!-- Nhóm 1: Giao diện Sáng / Tối -->
           <div class="p-3.5 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 space-y-2.5">
             <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">1. Giao diện hiển thị</p>
             <div class="grid grid-cols-2 gap-2">
@@ -813,16 +796,15 @@
             </div>
           </div>
 
-          <!-- Nhóm 2: Giọng nói & Hội thoại AI -->
           <div class="p-3.5 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 space-y-3">
             <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">2. Giọng nói & Đàm thoại AI</p>
 
             <label class="flex items-center justify-between gap-3 cursor-pointer">
               <div>
-                <p class="font-medium text-slate-800 dark:text-slate-100 text-xs">Tự động đọc câu trả lời bằng tiếng Việt</p>
-                <p class="text-[11px] text-slate-500 dark:text-slate-400">Đọc thành tiếng sau mỗi lần AI phản hồi</p>
+                <p class="font-medium text-slate-800 dark:text-slate-100 text-xs">Bật loa phát tiếng Việt (Mute / Unmute)</p>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">Tắt tiếng vẫn đọc ngầm cho hết câu, bật lại nghe tiếp ngay</p>
               </div>
-              <input type="checkbox" ${settings.speakerEnabled ? 'checked' : ''} onchange="setSetting('speakerEnabled', this.checked); updateSpeakerUI();" class="w-4 h-4 accent-indigo-600"/>
+              <input type="checkbox" ${settings.speakerEnabled ? 'checked' : ''} onchange="setSpeakerEnabled(this.checked);" class="w-4 h-4 accent-indigo-600"/>
             </label>
 
             <label class="flex items-center justify-between gap-3 cursor-pointer">
@@ -845,9 +827,9 @@
             <div>
               <span class="text-xs font-medium text-slate-800 dark:text-slate-200 block mb-1.5">Nguồn phát giọng Tiếng Việt:</span>
               <select onchange="setSetting('voiceEngine', this.value); openModal('settings');" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs text-slate-800 dark:text-slate-100">
-                <option value="auto" ${settings.voiceEngine === 'auto' ? 'selected' : ''}>Tự động (Ưu tiên Edge Natural, dự phòng MP3 máy chủ)</option>
-                <option value="server" ${settings.voiceEngine === 'server' ? 'selected' : ''}>Giọng máy chủ MP3 (100% có tiếng Việt trên mọi trình duyệt)</option>
-                <option value="browser" ${settings.voiceEngine === 'browser' ? 'selected' : ''}>Giọng có sẵn của trình duyệt</option>
+                <option value="auto" ${settings.voiceEngine === 'auto' ? 'selected' : ''}>Tự động (Ưu tiên giọng Tiếng Việt trình duyệt, dự phòng MP3)</option>
+                <option value="browser" ${settings.voiceEngine === 'browser' ? 'selected' : ''}>Giọng Tiếng Việt có sẵn của trình duyệt (Tốt nhất trên Edge)</option>
+                <option value="server" ${settings.voiceEngine === 'server' ? 'selected' : ''}>Giọng máy chủ MP3 (Dành cho Chrome chưa cài giọng Việt)</option>
               </select>
             </div>
 
@@ -856,7 +838,6 @@
             </button>
           </div>
 
-          <!-- Nhóm 3: Quản lý trải nghiệm -->
           <div class="p-3.5 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 space-y-2">
             <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">3. Quản lý trải nghiệm</p>
             <div class="grid grid-cols-2 gap-2">
@@ -865,13 +846,12 @@
             </div>
           </div>
 
-          <!-- Nhóm 4: Thông số kỹ thuật AI / MCP (Cho Giảng viên kiểm tra) -->
           <div class="p-3.5 rounded-xl border border-indigo-200/70 dark:border-indigo-500/30 bg-indigo-50/40 dark:bg-indigo-500/10 space-y-1.5 text-[11px]">
             <p class="font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">4. Trạng thái kỹ thuật AI & MCP</p>
             <p>• Mô hình: <strong class="text-slate-900 dark:text-white">gemini-3.5-flash-lite</strong> (Header Auth)</p>
             <p>• Cơ chế điều khiển web: <strong class="text-slate-900 dark:text-white">Function Calling / Tool Calling</strong></p>
-            <p>• Công cụ AI đã gắn (3): <code class="px-1 py-0.5 rounded bg-white/80 dark:bg-slate-800">ask_clarification</code>, <code class="px-1 py-0.5 rounded bg-white/80 dark:bg-slate-800">open_product</code>, <code class="px-1 py-0.5 rounded bg-white/80 dark:bg-slate-800">highlight_ui_element</code></p>
-            <p>• Bộ phát giọng đang chọn: <strong class="text-slate-900 dark:text-white">${activeEngineName}</strong></p>
+            <p>• Công cụ AI (3): <code class="px-1 py-0.5 rounded bg-white/80 dark:bg-slate-800">ask_clarification</code>, <code class="px-1 py-0.5 rounded bg-white/80 dark:bg-slate-800">open_product</code>, <code class="px-1 py-0.5 rounded bg-white/80 dark:bg-slate-800">highlight_ui_element</code></p>
+            <p>• Giọng Tiếng Việt trình duyệt tìm thấy: <strong class="text-slate-900 dark:text-white">${viCount} giọng</strong> (${activeEngineName})</p>
             <p>• Số lượt tương tác AI trong phiên: <strong class="text-slate-900 dark:text-white">${totalRequests}</strong></p>
           </div>
         `;
@@ -918,21 +898,17 @@
       showToast('Đã xóa toàn bộ lịch sử hội thoại AI.');
     }
 
-    // =========================================================================
-    // 6. HIỆU ỨNG ĐÈN SÁNG CHỈ ĐƯỜNG (SPOTLIGHT) & HƯỚNG DẪN TƯƠNG TÁC
-    // =========================================================================
     const GUIDED_STEPS = [
-      { id: 'ai-command-box', text: 'Bước 1/4: Đây là thanh AI trung tâm. Bạn có thể gõ hoặc nói bất kỳ câu hỏi hay sản phẩm nào cần mua.' },
-      { id: 'ai-mic-btn', text: 'Bước 2/4: Bấm vào nút Micro này để nói chuyện bằng tiếng Việt như người với người cùng THÀNH HOÀNG VĨ AI.' },
+      { id: 'ai-command-box', text: 'Bước 1/4: Thanh AI trung tâm để gõ hoặc nói câu hỏi hay sản phẩm cần mua.' },
+      { id: 'ai-mic-btn', text: 'Bước 2/4: Bấm nút Micro này để nói chuyện bằng tiếng Việt cùng THÀNH HOÀNG VĨ AI.' },
       { id: 'nav-cart', text: 'Bước 3/4: Giỏ hàng hiển thị các sản phẩm bạn đã chọn màu và phiên bản.' },
-      { id: 'nav-settings', text: 'Bước 4/4: Nút Cài đặt chứa chế độ Sáng/Tối, chỉnh giọng nói AI và bảng thông số kỹ thuật cho cô giáo kiểm tra.' }
+      { id: 'nav-settings', text: 'Bước 4/4: Nút Cài đặt chứa chế độ Sáng/Tối, chỉnh giọng nói và thông số AI.' }
     ];
 
     function startGuidedTour() {
       closeModal();
       tourStepIdx = 0;
-      const step = GUIDED_STEPS[0];
-      showSpotlight(step.id, step.text, true);
+      showSpotlight(GUIDED_STEPS[0].id, GUIDED_STEPS[0].text, true);
     }
 
     function nextTourStep() {
@@ -942,8 +918,7 @@
         showToast('Hoàn tất hướng dẫn nhanh!');
         return;
       }
-      const step = GUIDED_STEPS[tourStepIdx];
-      showSpotlight(step.id, step.text, true);
+      showSpotlight(GUIDED_STEPS[tourStepIdx].id, GUIDED_STEPS[tourStepIdx].text, true);
     }
 
     function showSpotlight(elementId, instructionText, isTour = false) {
@@ -1007,7 +982,7 @@
     }
 
     // =========================================================================
-    // 7. BỘ PHÁT GIỌNG TIẾNG VIỆT ĐA TẦNG (CHẮC CHẮN CÓ TIẾNG 100%)
+    // BỘ PHÁT GIỌNG TIẾNG VIỆT KIỂU NÚT LOA ĐIỆN THOẠI (MUTE VẪN ĐỌC NGẦM)
     // =========================================================================
     function unlockAudio() {
       if (audioUnlocked) return;
@@ -1026,7 +1001,8 @@
 
     function loadVoices() {
       if ('speechSynthesis' in window) {
-        cachedVoices = window.speechSynthesis.getVoices();
+        const list = window.speechSynthesis.getVoices();
+        if (list && list.length) cachedVoices = list;
       }
     }
     loadVoices();
@@ -1034,11 +1010,16 @@
       window.speechSynthesis.onvoiceschanged = loadVoices;
     }
 
-    function findBrowserVietnameseVoice() {
-      if (!cachedVoices.length) loadVoices();
-      const viVoices = cachedVoices.filter(v =>
-        v.lang.toLowerCase().startsWith('vi') || v.name.toLowerCase().includes('vietnam')
+    function getAllVietnameseVoices() {
+      loadVoices();
+      return cachedVoices.filter(v =>
+        (v.lang && v.lang.toLowerCase().startsWith('vi')) ||
+        (v.name && /vietnam|hoaimy|namminh/i.test(v.name))
       );
+    }
+
+    function findBrowserVietnameseVoice() {
+      const viVoices = getAllVietnameseVoices();
       return (
         viVoices.find(v => /hoaimy|namminh|natural/i.test(v.name)) ||
         viVoices.find(v => /google/i.test(v.name)) ||
@@ -1048,15 +1029,10 @@
     }
 
     function getActiveVoiceDescription() {
-      if (settings.voiceEngine === 'server') return 'Giọng máy chủ MP3 Tiếng Việt';
       const browserVi = findBrowserVietnameseVoice();
-      if (settings.voiceEngine === 'browser') {
-        return browserVi ? browserVi.name : 'Trình duyệt chưa có giọng Việt';
-      }
-      if (browserVi && /hoaimy|namminh|natural/i.test(browserVi.name)) {
-        return browserVi.name + ' (Tự động)';
-      }
-      return 'Giọng máy chủ MP3 Tiếng Việt (Tự động)';
+      if (settings.voiceEngine === 'server') return 'Giọng máy chủ MP3';
+      if (browserVi) return browserVi.name;
+      return 'Giọng máy chủ MP3 (Dự phòng)';
     }
 
     function updateSpeakerUI() {
@@ -1065,30 +1041,193 @@
     }
     updateSpeakerUI();
 
-    function toggleSpeaker() {
-      unlockAudio();
-      setSetting('speakerEnabled', !settings.speakerEnabled);
-      if (!settings.speakerEnabled) stopAllSpeech();
-      updateSpeakerUI();
-      showToast(settings.speakerEnabled ? 'Đã bật giọng đọc Tiếng Việt' : 'Đã tắt giọng đọc AI');
+    function setSpeakingUI(active, isMuted = false) {
+      const statusEl = document.getElementById('speaking-status');
+      const textEl = document.getElementById('speaking-status-text');
+      const barsEl = document.getElementById('speaking-bars');
+      const stopBtn = document.getElementById('stop-audio-btn');
+
+      statusEl.classList.toggle('hidden', !active);
+      stopBtn.classList.toggle('hidden', !active);
+      if (active) {
+        textEl.textContent = isMuted ? 'Đang đọc (Tắt tiếng)...' : 'Đang nói...';
+        barsEl.classList.toggle('opacity-30', isMuted);
+      }
     }
 
-    function setSpeakingUI(active) {
-      document.getElementById('speaking-status').classList.toggle('hidden', !active);
-      document.getElementById('stop-audio-btn').classList.toggle('hidden', !active);
+    function clearBrowserSilentTimer(state) {
+      if (state && state.silentTimer) {
+        clearInterval(state.silentTimer);
+        state.silentTimer = null;
+      }
+    }
+
+    function finishActiveSpeech(sessionId) {
+      if (sessionId !== speechSessionId) return;
+      const state = activeSpeechState;
+      clearBrowserSilentTimer(state);
+      activeSpeechState = null;
+      window._activeUtterance = null;
+      setSpeakingUI(false);
+      if (state && typeof state.onFinished === 'function') {
+        state.onFinished();
+      }
+    }
+
+    // Tìm vị trí bắt đầu từ sạch gần nhất để khi bật tiếng lại không bị cắt ngang nửa chữ
+    function snapToWordBoundary(text, idx) {
+      const safeIdx = Math.max(0, Math.min(text.length, Math.floor(idx)));
+      if (safeIdx === 0 || safeIdx >= text.length) return safeIdx;
+      const prevSpace = text.lastIndexOf(' ', safeIdx);
+      return prevSpace >= 0 ? prevSpace + 1 : 0;
+    }
+
+    function startBrowserSilentProgress(state) {
+      clearBrowserSilentTimer(state);
+      setSpeakingUI(true, true);
+      const charsPerTick = Math.max(2, Math.round(14 * settings.speechRate * 0.2));
+
+      state.silentTimer = setInterval(() => {
+        if (!activeSpeechState || activeSpeechState.sessionId !== state.sessionId) {
+          clearBrowserSilentTimer(state);
+          return;
+        }
+        state.charIdx += charsPerTick;
+        if (state.charIdx >= state.fullText.length) {
+          finishActiveSpeech(state.sessionId);
+        }
+      }, 200);
+    }
+
+    function launchBrowserUtterance(state) {
+      clearBrowserSilentTimer(state);
+      const startOffset = snapToWordBoundary(state.fullText, state.charIdx);
+      const remainingText = state.fullText.slice(startOffset).trim();
+
+      if (!remainingText) {
+        finishActiveSpeech(state.sessionId);
+        return;
+      }
+
+      state.baseOffset = startOffset;
+      state.charIdx = startOffset;
+      state.hadBoundary = false;
+
+      setTimeout(() => {
+        if (!activeSpeechState || activeSpeechState.sessionId !== state.sessionId) return;
+        if (!settings.speakerEnabled) {
+          startBrowserSilentProgress(state);
+          return;
+        }
+
+        try { window.speechSynthesis.resume(); } catch (e) {}
+
+        const utter = new SpeechSynthesisUtterance(remainingText);
+        utter.voice = state.voiceObj;
+        utter.lang = state.voiceObj.lang || 'vi-VN';
+        utter.rate = settings.speechRate;
+        utter.pitch = 1.0;
+        utter.volume = 1.0;
+        window._activeUtterance = utter;
+        state.speakStartTime = Date.now();
+
+        setSpeakingUI(true, false);
+
+        utter.onboundary = (e) => {
+          if (!activeSpeechState || activeSpeechState.sessionId !== state.sessionId) return;
+          if (typeof e.charIndex === 'number') {
+            state.hadBoundary = true;
+            state.charIdx = state.baseOffset + e.charIndex;
+          }
+        };
+
+        utter.onend = () => {
+          if (ignoreBrowserCancel) {
+            ignoreBrowserCancel = false;
+            return;
+          }
+          finishActiveSpeech(state.sessionId);
+        };
+
+        utter.onerror = (e) => {
+          if (ignoreBrowserCancel || e.error === 'interrupted' || e.error === 'canceled') {
+            ignoreBrowserCancel = false;
+            return;
+          }
+          if (!activeSpeechState || activeSpeechState.sessionId !== state.sessionId) return;
+          // Dự phòng sang MP3 nếu trình duyệt lỗi đọc
+          speakWithServerMP3(remainingText, state.sessionId, state.onFinished);
+        };
+
+        window.speechSynthesis.speak(utter);
+      }, 110);
+    }
+
+    // Nút bật/tắt loa giống nút Mute trên điện thoại
+    function setSpeakerEnabled(enabled) {
+      setSetting('speakerEnabled', enabled);
+      updateSpeakerUI();
+
+      const audio = document.getElementById('tts-audio-player');
+
+      if (!activeSpeechState) {
+        audio.muted = !enabled;
+        return;
+      }
+
+      if (activeSpeechState.engine === 'server') {
+        audio.muted = !enabled;
+        setSpeakingUI(true, !enabled);
+        return;
+      }
+
+      if (activeSpeechState.engine === 'browser') {
+        const state = activeSpeechState;
+        if (!enabled) {
+          // Chuyển từ đang phát tiếng -> đọc ngầm giữ đúng tiến độ
+          if (!state.hadBoundary && state.speakStartTime > 0) {
+            const elapsedSec = (Date.now() - state.speakStartTime) / 1000;
+            state.charIdx = Math.min(
+              state.fullText.length,
+              state.baseOffset + Math.round(elapsedSec * 14 * settings.speechRate)
+            );
+          }
+          if ('speechSynthesis' in window && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) {
+            ignoreBrowserCancel = true;
+            window.speechSynthesis.cancel();
+          }
+          window._activeUtterance = null;
+          startBrowserSilentProgress(state);
+        } else {
+          // Chuyển từ đọc ngầm -> phát tiếng tiếp ngay phần còn lại
+          launchBrowserUtterance(state);
+        }
+      }
+    }
+
+    function toggleSpeaker() {
+      unlockAudio();
+      const next = !settings.speakerEnabled;
+      setSpeakerEnabled(next);
+      showToast(next ? 'Đã bật tiếng loa AI' : 'Đã tắt tiếng (AI vẫn tiếp tục đọc ngầm)');
     }
 
     function stopAllSpeech() {
       speechSessionId++;
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      clearBrowserSilentTimer(activeSpeechState);
+      activeSpeechState = null;
+      if ('speechSynthesis' in window && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) {
+        ignoreBrowserCancel = true;
+        window.speechSynthesis.cancel();
+      }
       const audio = document.getElementById('tts-audio-player');
       audio.pause();
       audio.onended = null;
       audio.onerror = null;
+      window._activeUtterance = null;
       setSpeakingUI(false);
     }
 
-    // Tách đoạn văn bản tiếng Việt thành từng khúc <= 165 ký tự để đọc nối tiếp mượt mà
     function splitTextIntoChunks(text) {
       const clean = text.replace(/[*#`_~•→[\]()]/g, ' ').replace(/\s+/g, ' ').trim();
       if (!clean) return [];
@@ -1125,42 +1264,53 @@
     function speakWithServerMP3(text, sessionId, onFinished) {
       const chunks = splitTextIntoChunks(text);
       if (!chunks.length) {
-        setSpeakingUI(false);
-        if (onFinished) onFinished();
+        finishActiveSpeech(sessionId);
         return;
       }
 
+      activeSpeechState = {
+        engine: 'server',
+        sessionId,
+        onFinished
+      };
+
       const audio = document.getElementById('tts-audio-player');
       let idx = 0;
-      setSpeakingUI(true);
+      audio.muted = !settings.speakerEnabled;
+      setSpeakingUI(true, !settings.speakerEnabled);
 
       function playNext() {
         if (sessionId !== speechSessionId) return;
         if (idx >= chunks.length) {
-          setSpeakingUI(false);
-          if (onFinished) onFinished();
+          finishActiveSpeech(sessionId);
           return;
         }
         const chunk = chunks[idx++];
         audio.src = `/api/chat?tts=1&q=${encodeURIComponent(chunk)}`;
         audio.playbackRate = settings.speechRate;
+        audio.muted = !settings.speakerEnabled;
         audio.onended = playNext;
         audio.onerror = () => {
           if (sessionId !== speechSessionId) return;
-          setSpeakingUI(false);
           const fallbackVi = findBrowserVietnameseVoice();
           if (fallbackVi) {
             speakWithBrowser(text, fallbackVi, sessionId, onFinished);
           } else {
-            showToast('Không thể phát âm thanh. Hãy kiểm tra loa máy tính.');
-            if (onFinished) onFinished();
+            finishActiveSpeech(sessionId);
+            showToast('Không phát được giọng MP3 và Chrome chưa có giọng Việt. Hãy mở web trên Microsoft Edge.');
           }
         };
         const playPromise = audio.play();
         if (playPromise && typeof playPromise.catch === 'function') {
           playPromise.catch(() => {
-            setSpeakingUI(false);
-            showToast('Trình duyệt tạm chặn tự phát âm thanh. Bấm nút Loa hoặc Nghe thử trong Cài đặt.');
+            if (sessionId !== speechSessionId) return;
+            const fallbackVi = findBrowserVietnameseVoice();
+            if (fallbackVi) {
+              speakWithBrowser(text, fallbackVi, sessionId, onFinished);
+            } else {
+              finishActiveSpeech(sessionId);
+              showToast('Trình duyệt tạm chặn tự phát âm thanh. Hãy bấm Nghe thử trong Cài đặt.');
+            }
           });
         }
       }
@@ -1173,33 +1323,34 @@
         speakWithServerMP3(text, sessionId, onFinished);
         return;
       }
-      window.speechSynthesis.cancel();
-      const clean = text.replace(/[*#`_~•→]/g, ' ').slice(0, 500);
-      const utter = new SpeechSynthesisUtterance(clean);
-      utter.voice = voiceObj;
-      utter.lang = voiceObj.lang || 'vi-VN';
-      utter.rate = settings.speechRate;
-      setSpeakingUI(true);
+      const clean = text.replace(/[*#`_~•→[\]()]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 600);
+      if (!clean) {
+        finishActiveSpeech(sessionId);
+        return;
+      }
 
-      utter.onend = () => {
-        if (sessionId !== speechSessionId) return;
-        setSpeakingUI(false);
-        if (onFinished) onFinished();
+      activeSpeechState = {
+        engine: 'browser',
+        sessionId,
+        fullText: clean,
+        voiceObj,
+        charIdx: 0,
+        baseOffset: 0,
+        hadBoundary: false,
+        speakStartTime: 0,
+        silentTimer: null,
+        onFinished
       };
-      utter.onerror = () => {
-        if (sessionId !== speechSessionId) return;
-        setSpeakingUI(false);
-        speakWithServerMP3(text, sessionId, onFinished);
-      };
-      window.speechSynthesis.speak(utter);
+
+      if (settings.speakerEnabled) {
+        launchBrowserUtterance(activeSpeechState);
+      } else {
+        startBrowserSilentProgress(activeSpeechState);
+      }
     }
 
     function speakVietnamese(rawText, onFinished = null) {
       stopAllSpeech();
-      if (!settings.speakerEnabled) {
-        if (onFinished) onFinished();
-        return;
-      }
       const mySession = speechSessionId;
       const browserVi = findBrowserVietnameseVoice();
 
@@ -1207,12 +1358,16 @@
         speakWithServerMP3(rawText, mySession, onFinished);
         return;
       }
-      if (settings.voiceEngine === 'browser' && browserVi) {
-        speakWithBrowser(rawText, browserVi, mySession, onFinished);
+      if (settings.voiceEngine === 'browser') {
+        if (browserVi) {
+          speakWithBrowser(rawText, browserVi, mySession, onFinished);
+        } else {
+          showToast('Trình duyệt hiện tại chưa cài giọng Tiếng Việt. Đang chuyển sang giọng máy chủ...');
+          speakWithServerMP3(rawText, mySession, onFinished);
+        }
         return;
       }
-      // Chế độ Tự động: dùng Edge Natural nếu có, còn trên Chrome Windows tự dùng MP3 máy chủ
-      if (browserVi && /hoaimy|namminh|natural/i.test(browserVi.name)) {
+      if (browserVi) {
         speakWithBrowser(rawText, browserVi, mySession, onFinished);
       } else {
         speakWithServerMP3(rawText, mySession, onFinished);
@@ -1221,15 +1376,12 @@
 
     function testVoiceNow() {
       unlockAudio();
-      const prev = settings.speakerEnabled;
-      settings.speakerEnabled = true;
-      updateSpeakerUI();
-      speakVietnamese('Xin chào bạn! Đây là trợ lý giọng nói Tiếng Việt của Thành Hoàng Vĩ Store. Bạn cần mình tìm sản phẩm nào hôm nay?');
-      if (!prev) setSetting('speakerEnabled', true);
+      setSpeakerEnabled(true);
+      speakVietnamese('Xin chào bạn! Đây là trợ lý giọng nói Tiếng Việt của Thành Hoàng Vĩ Store. Bạn có thể bấm tắt tiếng bất kỳ lúc nào rồi bật lại để nghe tiếp phần nội dung đang đọc.');
     }
 
     // =========================================================================
-    // 8. HỘI THOẠI AI + 2 HÌNH THỨC HỎI NGƯỢC (CHỮ & NÚT BẤM + GIỌNG NÓI)
+    // HỘI THOẠI AI
     // =========================================================================
     function appendChat(role, text, quickOptions = null) {
       const panel = document.getElementById('chat-panel');
@@ -1306,18 +1458,27 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ message, history: chatHistory.slice(-10) })
         });
-        const data = await res.json();
+
+        const rawText = await res.text();
+        let data = null;
+        try {
+          data = JSON.parse(rawText);
+        } catch (parseErr) {}
+
+        if (!data) {
+          loading.bubble.textContent = `Máy chủ /api/chat trả về lỗi HTTP ${res.status} (không phải JSON). Hãy kiểm tra file api/chat.js trên GitHub.`;
+          return;
+        }
 
         if (!res.ok) {
           if (res.status === 429 || (data.error && /quota|rate/i.test(data.error))) {
             loading.bubble.textContent = 'Bạn đang hỏi hơi nhanh (gói miễn phí giới hạn 15 câu/phút). Đợi khoảng 25 giây rồi thử lại nhé!';
           } else {
-            loading.bubble.textContent = data.error || 'Không thể kết nối AI. Hãy kiểm tra GEMINI_API_KEY trên Vercel.';
+            loading.bubble.textContent = data.error || `Lỗi máy chủ AI (HTTP ${res.status}).`;
           }
           return;
         }
 
-        // Xóa khung đang tải và vẽ lại đầy đủ (có kèm nút chọn nhanh nếu AI hỏi ngược)
         loading.wrapper.remove();
         const quickOptions = data.action && data.action.name === 'ask_clarification'
           ? (data.action.args.quickOptions || [])
@@ -1327,7 +1488,6 @@
         chatHistory.push({ role: 'user', text: message });
         chatHistory.push({ role: 'model', text: data.reply });
 
-        // Thực thi hành động giao diện
         if (data.action) {
           if (data.action.name === 'open_product') {
             openProductDrawer(
@@ -1344,18 +1504,18 @@
           }
         }
 
-        // Đọc thành tiếng bằng Tiếng Việt; nếu AI hỏi ngược (hoặc khách dùng Mic) & bật rảnh tay -> tự bật lại Mic nghe tiếp
         const shouldAutoReopenMic =
           settings.handsFreeMode &&
           (fromVoice || (data.action && data.action.name === 'ask_clarification'));
 
         speakVietnamese(data.reply, () => {
-          if (shouldAutoReopenMic && !isListening && !isSending) {
+          // Chỉ tự bật lại Mic nếu loa vẫn đang bật (tránh bật Mic khi người dùng đang tắt tiếng nói chuyện ngoài đời)
+          if (shouldAutoReopenMic && settings.speakerEnabled && !isListening && !isSending) {
             setTimeout(() => startVoiceListening(), 350);
           }
         });
       } catch (err) {
-        loading.bubble.textContent = 'Lỗi kết nối mạng tới máy chủ AI. Hãy thử lại sau vài giây.';
+        loading.bubble.textContent = `Lỗi kết nối mạng: ${err.message}. Hãy kiểm tra internet hoặc thử tải lại trang (Ctrl + F5).`;
       } finally {
         isSending = false;
         if (sendBtn) {
@@ -1365,9 +1525,6 @@
       }
     }
 
-    // =========================================================================
-    // 9. NHẬN DIỆN GIỌNG NÓI TIẾNG VIỆT (CHỐNG THU LẶP 3 LỚP)
-    // =========================================================================
     function toggleVoice() {
       unlockAudio();
       if (isListening && recognition) {
@@ -1443,10 +1600,9 @@
       t.textContent = msg;
       t.classList.remove('hidden');
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 3200);
+      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 3500);
     }
 
-    // Khởi tạo giao diện
     renderGrid();
   </script>
 </body>

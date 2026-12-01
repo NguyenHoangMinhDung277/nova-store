@@ -668,14 +668,44 @@
       showToast(speakerEnabled ? 'Đã bật giọng đọc AI' : 'Đã tắt giọng đọc AI');
     }
 
-    function speakVietnamese(rawText) {
-     if (!('speechSynthesis' in window)) return;
-     window.speechSynthesis.cancel();
-     const clean = rawText.replace(/[*#`_]/g, '').slice(0, 450);
-     const utter = new SpeechSynthesisUtterance(clean);
-     utter.lang = 'vi-VN';
-     utter.rate = 1.05;
-     window.speechSynthesis.speak(utter);
+    let cachedVoices = [];
+ function loadVoices() {
+   if ('speechSynthesis' in window) {
+     cachedVoices = window.speechSynthesis.getVoices();
+   }
+ }
+ loadVoices();
+ if ('speechSynthesis' in window) {
+   window.speechSynthesis.onvoiceschanged = loadVoices;
+ }
+
+ function speakVietnamese(rawText) {
+   if (!('speechSynthesis' in window)) return;
+   window.speechSynthesis.cancel();
+   if (!cachedVoices.length) loadVoices();
+
+   const viVoices = cachedVoices.filter(v =>
+     v.lang.toLowerCase().startsWith('vi') || v.name.toLowerCase().includes('vietnam')
+   );
+
+   const bestVoice =
+     viVoices.find(v => /hoaimy|namminh|natural/i.test(v.name)) ||
+     viVoices.find(v => /google/i.test(v.name)) ||
+     viVoices[0];
+
+   if (!bestVoice) {
+     showToast('Trình duyệt chưa có giọng Tiếng Việt. Hãy mở bằng Microsoft Edge hoặc cài thêm giọng Vietnamese trên Windows.');
+     return;
+   }
+
+   const clean = rawText.replace(/[*#`_~•→]/g, ' ').slice(0, 450);
+   const utter = new SpeechSynthesisUtterance(clean);
+   utter.voice = bestVoice;
+   utter.lang = bestVoice.lang || 'vi-VN';
+   utter.rate = 1.0;
+   utter.pitch = 1.0;
+   window.speechSynthesis.speak(utter);
+ }
  }
 
     function toggleVoice() {
